@@ -1,6 +1,8 @@
-# Worked example: Did FDA remove the warning?
+# Can a study establish that FDA withdrew a warning?
 
 Could the STAR-RA study result, on its own, establish that the FDA withdrew its tofacitinib warning? This saved example lets a research analyst check the source behind each part of the answer. You can read it on GitHub or open the [Evidence Desk demo](https://drug-safety-evidence-agent-1038659864130.us-central1.run.app) and select **Did FDA remove the warning?** under **Explore six examples**. The selector plays back a recorded result without a new model call. [Recorded output](../reports/examples/fda-warning.json)
+
+![Check the study for its finding, the FDA communication for the agency action and the dated label for its wording.](claim-sources.png)
 
 ## Follow the claim to its sources
 

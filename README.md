@@ -1,8 +1,19 @@
 # Drug-Safety Evidence Desk
 
-When a study reports a drug-safety finding, a research analyst still has to check what the study measured, what the FDA said, and what the prescribing information showed on a given date. Evidence Desk is an independent research prototype by Lu Zhang that searches a small collection of public documents and drafts a brief with links to the passages it used. The analyst can decide which dated source supports a claim and which questions need more review.
+**Could a research analyst have written this brief a year earlier?** I built a prototype that links each statement to a dated source and shows which sections still need evidence. Try the same request for a tofacitinib briefing at two different dates.
 
-**[Read the worked example](docs/worked-example.md)** on GitHub, with no setup or credentials. It traces a study finding and an FDA action to different dated sources and shows why the study alone cannot establish that the agency withdrew a warning. A second saved run reports the evidence gap and publishes zero claims when no documents meet the cutoff. [Saved warning example](reports/examples/fda-warning.json) · [Saved gap example](reports/examples/no-evidence.json)
+![At the end of 2020 no documents qualified. At the end of 2021 one FDA communication supported a partial brief with five statements.](docs/date-cutoffs.png)
+
+| Source cutoff | What the analyst can take forward |
+|---|---|
+| [December 2020](reports/examples/no-evidence.json) | Leave the brief open. None of the four documents qualified, so the draft contained zero claims. |
+| [December 2021](reports/examples/history-2021.json) | Review the regulatory section. Its five statements all cite **one FDA communication**. The research and label sections still need sources. |
+
+This comparison covers only [four prepared documents](app/data/source-manifest.json). An empty result identifies a gap in this collection. It says nothing about what else existed on that date.
+
+**[Try the recorded examples](https://drug-safety-evidence-agent-1038659864130.us-central1.run.app)** · [Trace a study finding and an FDA action to their sources](docs/worked-example.md) · [Inspect the saved citations](reports/examples/fda-warning.json)
+
+Run `python docs/check_examples.py` to [verify the dates, source IDs and counts](docs/check_examples.py) offline. A reviewer still needs to read the cited text to decide whether it supports each statement.
 
 ## Open the saved result in the demo
 
